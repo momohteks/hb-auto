@@ -1,6 +1,6 @@
 services:
   hb-auto:
-    image: ghcr.io/YOUR_GITHUB_USER/hb-auto:latest
+    image: ghcr.io/momohteks/hb-auto:latest
     container_name: hb-auto
     restart: unless-stopped
     ports:
