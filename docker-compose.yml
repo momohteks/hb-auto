@@ -1,0 +1,11 @@
+services:
+  hb-auto:
+    image: ghcr.io/YOUR_GITHUB_USER/hb-auto:latest
+    container_name: hb-auto
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
