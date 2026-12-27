@@ -5,7 +5,19 @@ services:
     restart: unless-stopped
     ports:
       - "3050:3050"
-    env_file:
-      - .env
+    environment:
+      - NEXT_PUBLIC_SITE_URL=http://localhost:3050
+      - PORT=3050
+      - ADMIN_USERNAME=admin
+      - ADMIN_PASSWORD=changeme-hbauto
+      - SESSION_SECRET=replace-with-a-long-random-secret-string
+      - DATA_DIR=/app/data
+      - DEFAULT_VAT_RATE=20
+      - SMTP_HOST=smtp.gmail.com
+      - SMTP_PORT=587
+      - SMTP_SECURE=false
+      - SMTP_USER=
+      - SMTP_PASS=
+      - SMTP_FROM=HB AUTO <noreply@hbauto.example>
     volumes:
       - ./data:/app/data
