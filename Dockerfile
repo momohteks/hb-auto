@@ -17,7 +17,7 @@ FROM base AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV PORT=3000
+ENV PORT=3050
 ENV HOSTNAME=0.0.0.0
 ENV DATA_DIR=/app/data
 
@@ -31,7 +31,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 RUN mkdir -p /app/data/uploads && chown -R nextjs:nodejs /app/data
 
 USER nextjs
-EXPOSE 3000
+EXPOSE 3050
 VOLUME ["/app/data"]
 
 CMD ["node", "server.js"]
