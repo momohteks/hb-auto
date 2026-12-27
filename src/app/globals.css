@@ -15,6 +15,15 @@
   --color-accent-soft: #FEE2E2;
 }
 
+html.dark [data-accent="blue"],
+html.dark:root {
+  --color-accent-soft: rgba(37, 99, 235, 0.22);
+}
+
+html.dark [data-accent="red"] {
+  --color-accent-soft: rgba(220, 38, 38, 0.22);
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -25,9 +34,14 @@ body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
+html.dark body {
+  background-color: #0B1120;
+  color: #F1F5F9;
+}
+
 @layer components {
   .bento-card {
-    @apply rounded-bento bg-white border border-slate-200/80 shadow-sm transition-all duration-200;
+    @apply rounded-bento border border-slate-200/80 bg-white shadow-sm transition-all duration-200 dark:border-slate-800 dark:bg-slate-900;
   }
 
   .btn-primary {
@@ -35,10 +49,29 @@ body {
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-100 px-5 py-3 text-sm font-semibold text-slate-900 transition-all hover:bg-slate-200 active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-100 px-5 py-3 text-sm font-semibold text-slate-900 transition-all hover:bg-slate-200 active:scale-[0.98] dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700;
   }
 
   .input-field {
-    @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[var(--color-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent-soft)];
+    @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[var(--color-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent-soft)] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500;
   }
+}
+
+/* Automatic dark-mode contrast helpers for utility-styled elements */
+html.dark .text-brand-primary {
+  color: #F8FAFC;
+}
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #F1F5F9;
+}
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: #CBD5E1;
+}
+html.dark .bg-slate-50 {
+  background-color: #1E293B;
+}
+html.dark .bg-slate-100 {
+  background-color: #1E293B;
 }
