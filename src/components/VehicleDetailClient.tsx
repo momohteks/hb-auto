@@ -91,9 +91,9 @@ export function VehicleDetailClient({
 
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Left: Photos & Specs */}
-        <div className="space-y-6 lg:col-span-2">
+        <div className="min-w-0 space-y-6 lg:col-span-2">
           <div className="bento-card overflow-hidden">
-            <div className="group relative aspect-[16/10] bg-slate-100">
+            <div className="group relative aspect-[4/3] bg-slate-100 sm:aspect-[16/10]">
               {vehicle.images[activeImg] ? (
                 <>
                   <img
@@ -193,7 +193,7 @@ export function VehicleDetailClient({
         </div>
 
         {/* Right: Price & Multi-channel Contact */}
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <div className="bento-card p-6">
             <h1 className="text-xl font-extrabold text-brand-primary">{vehicle.title}</h1>
             <div className="mt-4 rounded-2xl bg-[var(--color-accent-soft)] p-4">
