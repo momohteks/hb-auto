@@ -97,7 +97,7 @@ function defaultSettings(): SiteSettings {
     phone: "+33 6 00 00 00 00",
     whatsapp: "33600000000",
     contactEmail: "contact@hbauto.example",
-    address: "France · Slovénie · Serbie",
+    address: "France · Slovénie · Serbie · Monténégro",
     smtpHost: process.env.SMTP_HOST || "smtp.gmail.com",
     smtpPort: Number(process.env.SMTP_PORT || 587),
     smtpSecure: process.env.SMTP_SECURE === "true",

@@ -26,7 +26,7 @@ export function AppProvider({
   initialAccent?: AccentTheme;
 }) {
   const [locale, setLocaleState] = useState<Locale>("fr");
-  const [accent, setAccentState] = useState<AccentTheme>(initialAccent);
+  const [accent, setAccentState] = useState<AccentTheme>("blue");
   const [colorMode, setColorModeState] = useState<ColorMode>("light");
 
   useEffect(() => {
@@ -34,10 +34,8 @@ export function AppProvider({
     if (savedLocale && ["fr", "en", "sl", "sr"].includes(savedLocale)) {
       setLocaleState(savedLocale);
     }
-    const savedAccent = localStorage.getItem("hbauto_accent") as AccentTheme | null;
-    if (savedAccent === "blue" || savedAccent === "red") {
-      setAccentState(savedAccent);
-    }
+    localStorage.removeItem("hbauto_accent");
+    setAccentState("blue");
     const savedMode = localStorage.getItem("hbauto_mode") as ColorMode | null;
     if (savedMode === "light" || savedMode === "dark") {
       setColorModeState(savedMode);

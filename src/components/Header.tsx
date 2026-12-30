@@ -6,7 +6,7 @@ import { LOCALES } from "@/lib/i18n";
 import { useApp } from "./AppProvider";
 
 export function Header() {
-  const { locale, setLocale, accent, setAccent, colorMode, toggleColorMode, t } = useApp();
+  const { locale, setLocale, colorMode, toggleColorMode, t } = useApp();
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/85">
@@ -19,36 +19,13 @@ export function Header() {
             <div className="text-lg font-extrabold tracking-tight text-brand-primary">
               HB <span className="text-[var(--color-accent)]">AUTO</span>
             </div>
-            <div className="text-[10px] font-semibold tracking-widest text-slate-500">
-              FR · SI · RS
+            <div className="text-[10px] font-semibold tracking-widest text-slate-500 dark:text-slate-400">
+              FR · SI · RS · ME
             </div>
           </div>
         </Link>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          {/* Theme accent switcher: Blue / Red */}
-          <div
-            className="flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-800"
-            title="Accent theme"
-          >
-            <button
-              type="button"
-              onClick={() => setAccent("blue")}
-              aria-label={t.themeBlue}
-              className={`h-5 w-5 rounded-full bg-blue-600 transition-transform ${
-                accent === "blue" ? "scale-110 ring-2 ring-blue-300 ring-offset-1" : "opacity-60"
-              }`}
-            />
-            <button
-              type="button"
-              onClick={() => setAccent("red")}
-              aria-label={t.themeRed}
-              className={`h-5 w-5 rounded-full bg-red-600 transition-transform ${
-                accent === "red" ? "scale-110 ring-2 ring-red-300 ring-offset-1" : "opacity-60"
-              }`}
-            />
-          </div>
-
           {/* Dark / Light mode toggle */}
           <button
             type="button"
