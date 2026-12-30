@@ -167,7 +167,18 @@ html[data-design="m3"] .text-slate-500 {
   color: #9AA5B8 !important;
 }
 
+html[data-design="m3"] .bg-white,
 html[data-design="m3"] .bg-slate-50,
 html[data-design="m3"] .bg-slate-100 {
   background-color: #1E232B !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-design="m3"] .bg-\[var\(--color-accent\)\] {
+  background-color: #A8C7FA !important;
+  color: #062E6F !important;
+}
+
+html[data-design="m3"] .bg-\[var\(--color-accent\)\] * {
+  color: #062E6F !important;
 }
