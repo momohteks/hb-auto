@@ -75,3 +75,99 @@ html.dark .bg-slate-50 {
 html.dark .bg-slate-100 {
   background-color: #1E293B;
 }
+
+/* =========================================================
+   Material 3 Bento Design (data-design="m3")
+   Switchable live from /admin -> Paramètres
+   ========================================================= */
+html[data-design="m3"] {
+  --color-accent: #A8C7FA;
+  --color-accent-hover: #8FB4F8;
+  --color-accent-soft: rgba(40, 71, 119, 0.55);
+  color-scheme: dark;
+}
+
+html[data-design="m3"] body {
+  background-color: #0F1217;
+  color: #E6EAF2;
+}
+
+html[data-design="m3"] header {
+  background-color: rgba(15, 18, 23, 0.85) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.07) !important;
+  backdrop-filter: blur(20px);
+}
+
+html[data-design="m3"] footer {
+  background-color: #16191F !important;
+  border-top-color: rgba(255, 255, 255, 0.07) !important;
+  color: #9AA5B8 !important;
+}
+
+html[data-design="m3"] .bento-card {
+  background: linear-gradient(180deg, rgba(30, 35, 43, 0.92) 0%, rgba(22, 25, 31, 0.96) 100%) !important;
+  border: 1px solid rgba(195, 199, 212, 0.13) !important;
+  border-radius: 24px !important;
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1),
+              border-color 220ms cubic-bezier(0.2, 0, 0, 1),
+              box-shadow 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html[data-design="m3"] .bento-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(168, 199, 250, 0.36) !important;
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.55);
+}
+
+html[data-design="m3"] .btn-primary {
+  background-color: #A8C7FA !important;
+  color: #062E6F !important;
+  border-radius: 9999px !important;
+}
+
+html[data-design="m3"] .btn-primary:hover {
+  background-color: #C3DAFC !important;
+}
+
+html[data-design="m3"] .btn-secondary {
+  background-color: #1E232B !important;
+  color: #DCE3F3 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 9999px !important;
+}
+
+html[data-design="m3"] .btn-secondary:hover {
+  background-color: #252B36 !important;
+  border-color: rgba(168, 199, 250, 0.35);
+}
+
+html[data-design="m3"] .input-field {
+  background-color: #1E232B !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #E6EAF2 !important;
+  border-radius: 16px !important;
+}
+
+html[data-design="m3"] .input-field::placeholder {
+  color: #7C889E !important;
+}
+
+html[data-design="m3"] .text-brand-primary,
+html[data-design="m3"] .text-slate-900,
+html[data-design="m3"] .text-slate-800 {
+  color: #F1F5F9 !important;
+}
+
+html[data-design="m3"] .text-slate-700,
+html[data-design="m3"] .text-slate-600 {
+  color: #CBD5E1 !important;
+}
+
+html[data-design="m3"] .text-slate-500 {
+  color: #9AA5B8 !important;
+}
+
+html[data-design="m3"] .bg-slate-50,
+html[data-design="m3"] .bg-slate-100 {
+  background-color: #1E232B !important;
+}

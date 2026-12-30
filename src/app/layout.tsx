@@ -19,7 +19,7 @@ export default function RootLayout({
 }) {
   const store = readStore();
   return (
-    <html lang="fr" data-accent="blue">
+    <html lang="fr" data-accent="blue" data-design={store.settings.designStyle || "m3"}>
       <body className="min-h-screen bg-surface-base text-slate-900 antialiased dark:bg-[#0B1120] dark:text-slate-100">
         <AppProvider initialAccent="blue">
           <Header />

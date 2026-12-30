@@ -12,6 +12,7 @@ export async function GET() {
     settings: {
       vatRate: store.settings.vatRate,
       accentTheme: store.settings.accentTheme,
+      designStyle: store.settings.designStyle || "m3",
       phone: store.settings.phone,
       whatsapp: store.settings.whatsapp,
       contactEmail: store.settings.contactEmail,
@@ -29,7 +30,8 @@ export async function PUT(req: Request) {
   store.settings = {
     ...store.settings,
     vatRate: Number(body.vatRate ?? store.settings.vatRate),
-    accentTheme: body.accentTheme === "red" ? "red" : "blue",
+    accentTheme: "blue",
+    designStyle: body.designStyle === "classic" ? "classic" : "m3",
     autoSendAlerts: Boolean(body.autoSendAlerts ?? store.settings.autoSendAlerts),
     phone: String(body.phone ?? store.settings.phone),
     whatsapp: String(body.whatsapp ?? store.settings.whatsapp),

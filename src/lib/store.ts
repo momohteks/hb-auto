@@ -49,6 +49,7 @@ export interface ContactMessage {
 export interface SiteSettings {
   vatRate: number;
   accentTheme: "blue" | "red";
+  designStyle?: "classic" | "m3";
   autoSendAlerts: boolean;
   phone: string;
   whatsapp: string;
@@ -93,6 +94,7 @@ function defaultSettings(): SiteSettings {
   return {
     vatRate: Number(process.env.DEFAULT_VAT_RATE || 20),
     accentTheme: "blue",
+    designStyle: "m3",
     autoSendAlerts: false,
     phone: "+33 6 00 00 00 00",
     whatsapp: "33600000000",

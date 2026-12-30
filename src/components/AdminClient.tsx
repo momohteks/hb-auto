@@ -215,7 +215,8 @@ export function AdminClient({
     if (res.ok) {
       const data = await res.json();
       setSettings(data.settings);
-      document.documentElement.setAttribute("data-accent", data.settings.accentTheme);
+      document.documentElement.setAttribute("data-accent", "blue");
+      document.documentElement.setAttribute("data-design", data.settings.designStyle || "m3");
       showNotice("Paramètres enregistrés.");
     }
   };
@@ -599,20 +600,20 @@ export function AdminClient({
             </div>
             <div>
               <label className="text-xs font-semibold text-slate-700">
-                Thème d&apos;accent par défaut
+                Design du site
               </label>
               <select
-                value={settings.accentTheme}
+                value={settings.designStyle || "m3"}
                 onChange={(e) =>
                   setSettings({
                     ...settings,
-                    accentTheme: e.target.value === "red" ? "red" : "blue",
+                    designStyle: e.target.value === "classic" ? "classic" : "m3",
                   })
                 }
                 className="input-field mt-1"
               >
-                <option value="blue">Bleu électrique (#2563EB)</option>
-                <option value="red">Rouge sport (#DC2626)</option>
+                <option value="m3">Material 3 Bento (nouveau design)</option>
+                <option value="classic">Classique (design original)</option>
               </select>
             </div>
             <label className="flex items-center gap-2 text-sm font-semibold text-slate-800 sm:col-span-2">
