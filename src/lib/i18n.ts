@@ -9,10 +9,10 @@ export const LOCALES: { code: Locale; label: string; name: string }[] = [
 
 export const messages = {
   fr: {
-    brandTagline: "Véhicules d'occasion sélectionnés · France, Slovénie & Serbie",
+    brandTagline: "Véhicules d'occasion sélectionnés · France, Slovénie, Serbie & Monténégro",
     heroTitle: "Trouvez votre prochain véhicule avec HB AUTO",
     heroSubtitle:
-      "Des voitures révisées, transparentes sur les prix HT et TTC, disponibles entre la France, la Slovénie et la Serbie.",
+      "Des voitures révisées, transparentes sur les prix HT et TTC, disponibles entre la France, la Slovénie, la Serbie et le Monténégro.",
     browseVehicles: "Voir les véhicules",
     contactGarage: "Nous contacter",
     latestVehicles: "Nos véhicules disponibles",
@@ -59,10 +59,10 @@ export const messages = {
     themeRed: "Rouge",
   },
   en: {
-    brandTagline: "Selected used vehicles · France, Slovenia & Serbia",
+    brandTagline: "Selected used vehicles · France, Slovenia, Serbia & Montenegro",
     heroTitle: "Find your next car with HB AUTO",
     heroSubtitle:
-      "Inspected vehicles with transparent prices (incl. and excl. VAT), available across France, Slovenia and Serbia.",
+      "Inspected vehicles with transparent prices (incl. and excl. VAT), available across France, Slovenia, Serbia and Montenegro.",
     browseVehicles: "Browse vehicles",
     contactGarage: "Contact us",
     latestVehicles: "Available vehicles",
@@ -109,10 +109,10 @@ export const messages = {
     themeRed: "Red",
   },
   sl: {
-    brandTagline: "Izbrana rabljena vozila · Francija, Slovenija & Srbija",
+    brandTagline: "Izbrana rabljena vozila · Francija, Slovenija, Srbija & Črna gora",
     heroTitle: "Poiščite svoje naslednje vozilo pri HB AUTO",
     heroSubtitle:
-      "Pregledana vozila s preglednimi cenami (z DDV in brez DDV), na voljo med Francijo, Slovenijo in Srbijo.",
+      "Pregledana vozila s preglednimi cenami (z DDV in brez DDV), na voljo med Francijo, Slovenijo, Srbijo in Črno goro.",
     browseVehicles: "Ogled vozil",
     contactGarage: "Kontaktirajte nas",
     latestVehicles: "Vozila na voljo",
@@ -159,10 +159,10 @@ export const messages = {
     themeRed: "Rdeča",
   },
   sr: {
-    brandTagline: "Odabrana polovna vozila · Francuska, Slovenija & Srbija",
+    brandTagline: "Odabrana polovna vozila · Francuska, Slovenija, Srbija & Crna Gora",
     heroTitle: "Pronađite svoje sledeće vozilo uz HB AUTO",
     heroSubtitle:
-      "Proverena vozila sa jasnim cenama (sa PDV-om i bez PDV-a), dostupna između Francuske, Slovenije i Srbije.",
+      "Proverena vozila sa jasnim cenama (sa PDV-om i bez PDV-a), dostupna između Francuske, Slovenije, Srbije i Crne Gore.",
     browseVehicles: "Pogledaj vozila",
     contactGarage: "Kontaktirajte nas",
     latestVehicles: "Dostupna vozila",
