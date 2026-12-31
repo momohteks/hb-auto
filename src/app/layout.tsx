@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "HB AUTO — Petites annonces automobiles",
   description:
     "Véhicules d'occasion sélectionnés par HB AUTO entre la France, la Slovénie, la Serbie et le Monténégro. Prix HT et TTC transparents.",
+  manifest: "/manifest.json",
 };
 
 export const dynamic = "force-dynamic";

@@ -6,6 +6,8 @@ import {
   Trash2,
   Edit3,
   Upload,
+  Camera,
+  Star,
   Bell,
   Settings,
   Mail,
@@ -150,18 +152,64 @@ export function AdminClient({
     );
   };
 
+  const compressImage = (file: File): Promise<File> => {
+    return new Promise((resolve) => {
+      if (!file.type.startsWith("image/") || file.size < 450 * 1024) {
+        return resolve(file);
+      }
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const maxW = 1600;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return resolve(file);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) return resolve(file);
+            const name = file.name.replace(/\.[^.]+$/, "") + ".jpg";
+            resolve(new File([blob], name, { type: "image/jpeg" }));
+          },
+          "image/jpeg",
+          0.82
+        );
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        resolve(file);
+      };
+      img.src = url;
+    });
+  };
+
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!e.target.files || e.target.files.length === 0) return;
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
     setUploading(true);
-    const fd = new FormData();
-    Array.from(e.target.files).forEach((f) => fd.append("files", f));
-    const res = await fetch("/api/upload", { method: "POST", body: fd });
-    setUploading(false);
-    if (res.ok) {
-      const data = await res.json();
-      setEditing((prev) =>
-        prev ? { ...prev, images: [...(prev.images || []), ...data.urls] } : prev
+    try {
+      const compressed = await Promise.all(
+        Array.from(files).map((f) => compressImage(f))
       );
+      const fd = new FormData();
+      compressed.forEach((f) => fd.append("files", f));
+      const res = await fetch("/api/upload", { method: "POST", body: fd });
+      if (res.ok) {
+        const data = await res.json();
+        setEditing((prev) =>
+          prev ? { ...prev, images: [...(prev.images || []), ...data.urls] } : prev
+        );
+        showNotice(`${compressed.length} photo(s) ajoutée(s).`);
+      } else {
+        showNotice("Erreur lors de l'upload des photos.");
+      }
+    } finally {
+      setUploading(false);
+      e.target.value = "";
     }
   };
 
@@ -435,29 +483,62 @@ export function AdminClient({
                 className="input-field"
               />
 
-              {/* Photos upload */}
-              <div className="space-y-2">
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">
-                  <Upload className="h-4 w-4 text-[var(--color-accent)]" />
-                  {uploading ? "Upload en cours..." : "Ajouter des photos"}
-                  <input
-                    type="file"
-                    multiple
-                    accept="image/*"
-                    onChange={handleUpload}
-                    className="hidden"
-                  />
-                </label>
+              {/* Photos upload (Camera + Gallery, auto-compressed) */}
+              <div className="space-y-3">
+                <div className="flex flex-wrap gap-2">
+                  <label className="btn-primary cursor-pointer px-4 py-2.5 text-xs">
+                    <Camera className="h-4 w-4" />
+                    {uploading ? "Envoi en cours..." : "Prendre une photo"}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      capture="environment"
+                      onChange={handleUpload}
+                      disabled={uploading}
+                      className="hidden"
+                    />
+                  </label>
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+                    <Upload className="h-4 w-4 text-[var(--color-accent)]" />
+                    Galerie
+                    <input
+                      type="file"
+                      multiple
+                      accept="image/*"
+                      onChange={handleUpload}
+                      disabled={uploading}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
                 {editing.images && editing.images.length > 0 && (
-                  <div className="flex flex-wrap gap-2">
+                  <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
                     {editing.images.map((img, i) => (
                       <div
                         key={img}
-                        className="relative h-20 w-28 overflow-hidden rounded-xl border border-slate-200"
+                        className={`relative h-24 overflow-hidden rounded-xl border-2 sm:h-20 sm:w-28 ${
+                          i === 0 ? "border-[var(--color-accent)]" : "border-slate-200"
+                        }`}
                       >
                         <img src={img} alt="" className="h-full w-full object-cover" />
+                        {i > 0 && (
+                          <button
+                            type="button"
+                            title="Définir comme photo principale"
+                            onClick={() => {
+                              const next = [...(editing.images || [])];
+                              const [chosen] = next.splice(i, 1);
+                              next.unshift(chosen);
+                              setEditing({ ...editing, images: next });
+                            }}
+                            className="absolute left-1 top-1 rounded-full bg-black/60 p-1 text-white"
+                          >
+                            <Star className="h-3 w-3" />
+                          </button>
+                        )}
                         <button
                           type="button"
+                          title="Supprimer"
                           onClick={() =>
                             setEditing({
                               ...editing,

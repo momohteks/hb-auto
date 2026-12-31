@@ -1,0 +1,16 @@
+{
+  "name": "HB AUTO",
+  "short_name": "HB AUTO",
+  "description": "Gestion et catalogue de véhicules HB AUTO (FR · SI · RS · ME)",
+  "start_url": "/admin",
+  "display": "standalone",
+  "background_color": "#0F1217",
+  "theme_color": "#0F1217",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
